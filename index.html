@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VN30 Stock Scraper</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Lịch sử giá Cổ phiếu VN100</h1>
+            <div class="nav-links" style="margin-top: 15px;">
+                <a href="vn100_export.html" class="secondary-btn"
+                    style="text-decoration: none; margin-right: 10px;">Xuất Excel & PTKT</a>
+                <a href="company_detail.html" class="secondary-btn" style="text-decoration: none;">Tra cứu Doanh
+                    nghiệp</a>
+            </div>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="stock-input">Mã cổ phiếu:</label>
+                <input type="text" id="stock-input" list="stock-list" placeholder="Nhập mã (VD: HPG)">
+                <datalist id="stock-list">
+                    <!-- Populated by JS -->
+                </datalist>
+            </div>
+
+            <div class="control-group">
+                <label for="start-date">Từ ngày:</label>
+                <input type="date" id="start-date">
+            </div>
+
+            <div class="control-group">
+                <label for="end-date">Đến ngày:</label>
+                <input type="date" id="end-date">
+            </div>
+
+            <button id="fetch-btn" class="primary-btn">Lấy dữ liệu</button>
+            <button id="download-btn" class="secondary-btn" disabled>Tải CSV</button>
+        </div>
+
+        <div id="error-message" class="error hidden"></div>
+
+        <div class="chart-container">
+            <div id="stockChart"></div>
+        </div>
+
+        <div class="data-section">
+            <h2>Dữ liệu chi tiết</h2>
+            <div class="table-wrapper">
+                <table id="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ngày</th>
+                            <th>Giá mở cửa</th>
+                            <th>Giá cao nhất</th>
+                            <th>Giá thấp nhất</th>
+                            <th>Giá đóng cửa</th>
+                            <th>Khối lượng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data rows will be populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
